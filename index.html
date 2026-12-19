@@ -70,6 +70,17 @@ footer{max-width:1050px;margin:20px auto;padding:8px 18px;border-top:1px solid v
 svg text{font-family:Arial,sans-serif}
 @media(max-width:600px){header h1{font-size:16px}.zuord{grid-template-columns:1fr}}
 </style>
+<meta name="color-scheme" content="light dark">
+<script>/*BS1-DARKMODE*/try{var t=localStorage.getItem("lernfit_thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}function themaWechseln(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("lernfit_thema",t)}catch(e){}document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})}document.addEventListener("DOMContentLoaded",function(){var t=document.documentElement.dataset.theme;document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})});</script>
+<style>
+/* BS1-DARKMODE */
+html[data-theme=dark]{color-scheme:dark;--rot-hell:#351b18;--grau:#e4e5e7;--linie:#383a3d;--bg:#222224;--gruen-hell:#233324;--gelb-hell:#3c3417}
+html[data-theme=dark] body{background-color:#121418;color:#e6e8eb}
+html[data-theme=dark] body{color:#e4e5e7}html[data-theme=dark] header{background:#1c1c1c}html[data-theme=dark] header .logo span{color:#e4e5e7}html[data-theme=dark] header .ober{color:#de7d7d}html[data-theme=dark] nav{background:#1c1c1c}html[data-theme=dark] nav button{background:#1c1c1c}html[data-theme=dark] h2{color:#de7d7d}html[data-theme=dark] .karte{background:#1c1c1c}html[data-theme=dark] .merke{background:#252829}html[data-theme=dark] .station{background:#1c1c1c}html[data-theme=dark] .station p{color:#e4e5e7}html[data-theme=dark] .balken{background:#2b2b2b}html[data-theme=dark] .status{color:#e4e5e7}html[data-theme=dark] .badge{background:#2b2b2b}html[data-theme=dark] .btn.zweit{background:#1c1c1c;color:#de7d7d}html[data-theme=dark] .seite{background:#1c1c1c}html[data-theme=dark] .fach span{background:#2b2b2b}html[data-theme=dark] .optionen label{background:#1c1c1c}html[data-theme=dark] .optionen label:hover{background:#212121}html[data-theme=dark] input[type=text],html[data-theme=dark] select{border:1px solid #5c5c5c}html[data-theme=dark] .fortschritt{color:#e4e5e7}html[data-theme=dark] th{background:#252829}html[data-theme=dark] .klein{color:#e4e5e7}html[data-theme=dark] footer{color:#e4e5e7}
+html[data-theme=dark] [style*="border-color:#bbb"]{border-color:#5c5c5c!important}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:#1c1f25;color:#e6e8eb;border-color:#59606b}html[data-theme=dark] input::placeholder{color:#7d838c}html[data-theme=dark] a{color:#90caf9}html[data-theme=dark] main svg:not(.icon):not([width="16"]):not([width="20"]):not([width="24"]),html[data-theme=dark] canvas{background-color:#fff;border-radius:6px;filter:brightness(.92)}html[data-theme=dark] header img,html[data-theme=dark] header .logo{background:#fff;border-radius:8px;padding:3px 6px}html[data-theme=dark] header .logo svg{background:none;filter:none}
+.themaknopf{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:18px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}header .themaknopf{margin-left:auto}.themaknopf.schwebend{position:fixed;top:8px;right:10px;z-index:99;background:rgba(255,255,255,.92);color:#202124}html[data-theme=dark] .themaknopf.schwebend{background:rgba(28,31,37,.92);color:#e6e8eb}@media print{.themaknopf{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -78,7 +89,7 @@ svg text{font-family:Arial,sans-serif}
     <div class="ober">EIE 13 · Gesellenprüfung Informationselektroniker</div>
     <h1>Prüfungsfit – deine Lernlandkarte</h1>
   </div>
-</header>
+<button type="button" class="themaknopf" onclick="themaWechseln()" title="Hell/Dunkel umschalten">🌙 Dunkel</button></header>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer><span>Prüfungsvorbereitung · GuS · ÜK · Elektrotechnische Grundlagen · EIE 13</span><span>index.html</span></footer>
@@ -446,7 +457,7 @@ function karteikarten(id){
   <p class="klein">Runde ${STAPEL[id].runde} · in dieser Runde noch ${q.length} ${q.length===1?'Karte':'Karten'} · Karte liegt in Fach ${fachVon(id,i)}</p>
   <p class="klein">Klicke auf die Karte, um sie umzudrehen. Beantworte die Frage erst im Kopf oder laut. Nicht gewusste Karten kommen nach drei anderen Karten wieder, gewusste Karten seltener.</p>
   <div class="flip" id="flip" onclick="this.classList.toggle('um')"><div class="innen">
-   <div class="seite">${sub(k[0])}</div><div class="seite rueck">${sub(k[1])}</div></div></div>
+   <div class="seite"><div>${sub(k[0])}</div></div><div class="seite rueck"><div>${sub(k[1])}</div></div></div></div>
   <button class="btn gruen" onclick="kartenWertung('${id}',true)">✓ Gewusst</button>
   <button class="btn zweit" onclick="kartenWertung('${id}',false)">✗ Nochmal</button>
   <button class="btn zweit" id="resetBtn" style="float:right;color:var(--grau);border-color:#bbb" onclick="kartenResetFrage('${id}',this)">↺ Karteikasten zurücksetzen</button>`;
