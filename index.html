@@ -596,7 +596,8 @@ function trainerNeu(art){
 function trainerPruefen(){
  const v=zahl($("#treing").value); if(isNaN(v))return;
  const soll=Math.round(T.a.l*Math.pow(10,T.a.nk))/Math.pow(10,T.a.nk);
- const ok=Math.abs(v-soll)<=Math.pow(10,-T.a.nk)+1e-9;
+ const ganz=T.a.nk===0&&Math.abs(T.a.l-soll)<1e-6; /* genau ganze Ergebnisse ohne Toleranz */
+ const ok=Math.abs(v-soll)<=(ganz?1e-6:Math.pow(10,-T.a.nk)+1e-9);
  stand.trainer[T.art]=ok?(stand.trainer[T.art]||0)+1:0; sichern();
  $("#trfb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Noch nicht.'}</b> Gerundetes Ergebnis: <b>${soll.toLocaleString('de-DE',{minimumFractionDigits:T.a.nk,maximumFractionDigits:T.a.nk})} ${T.a.einheit}</b><br>${T.a.loes}</div>
   <button class="btn" onclick="seiteTrainer('${T.art}')">Nächste Aufgabe →</button>`;
